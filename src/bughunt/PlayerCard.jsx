@@ -19,10 +19,12 @@ function PlayerCard() {
   function giveBonus() {
     setXp((prevXp) => prevXp + 5)
   }
-  
+
   function addBadge() {
-    badges.push('Badge ' + (badges.length + 1))
-    setBadges(badges)
+    setBadges((prevBadges) => [
+      ...prevBadges,
+      'Badge ' + (prevBadges.length + 1),
+    ])
   }
 
   let shownName = name
