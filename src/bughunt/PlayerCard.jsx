@@ -16,16 +16,14 @@ function PlayerCard() {
     )
   }
 
-    function giveBonus() {
-        setXp((prevXp) => prevXp + 5)
-    }
-
-    function addBadge() {
-    setBadges((prevBadges) => [
-        ...prevBadges,
-        'Badge ' + (prevBadges.length + 1),
-    ])
-    }
+  function giveBonus() {
+    setXp((prevXp) => prevXp + 5)
+  }
+  
+  function addBadge() {
+    badges.push('Badge ' + (badges.length + 1))
+    setBadges(badges)
+  }
 
   let shownName = name
   if (shownName === '') shownName = 'Player'
@@ -42,7 +40,7 @@ function PlayerCard() {
       <div className="mt-3 flex gap-2">
         <button
           type="button"
-          onClick={giveBonus}
+          onClick={giveBonus()}
           className="cursor-pointer rounded-lg bg-amber-500 px-3 py-1 font-semibold text-white"
         >
           Bonus +5 XP
@@ -55,7 +53,7 @@ function PlayerCard() {
           Earn a badge
         </button>
       </div>
-      {badges.length > 0 && (
+      {badges.length && (
         <ul className="mt-3 flex flex-wrap gap-2">
           {badges.map((b) => (
             <li key={b} className="rounded-full bg-white px-3 py-1 text-sm">
